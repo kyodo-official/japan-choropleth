@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>第51回衆院選 投票率 小選挙区</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <style>
+      html,
+      body,
+      #map {
+        height: 100%;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="map"></div>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/japan-choropleth@0.1.0/dist/electoral-districts.global.min.js"></script>
+    <script type="module">
+      const map = L.map("map", { center: [36.2, 138.25], zoom: 5, minZoom: 4 });
+      const response = await fetch("./data/electoral-districts.json");
+      const rows = await response.json();
+
+      await JapanChoroplethElectoralDistricts.createElectoralDistrictChoropleth(
+        map,
+        rows,
+        {
+          min: 40,
+          max: 80,
+          legend: {
+            title: "投票率",
+            unit: "%",
+            digits: 1
+          }
+        }
+      );
+    </script>
+  </body>
+</html>
