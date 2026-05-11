@@ -4,7 +4,12 @@
 
 ポリゴンデータだけを使うことも、付属の JavaScript でWeb向けのコロプレス地図を作成することもできます。`data/` には TopoJSON と GeoJSON のポリゴンデータ、`dist/` にはWeb用のJavaScriptを収録しています。
 
+## サンプル
 ![japan-choropleth の表示例](./example.png)
+[都道府県](https://digital.kyodonews.jp/static/japan-choropleth/prefectures.html)
+[市区町村](https://digital.kyodonews.jp/static/japan-choropleth/municipalities.html)
+[衆院小選挙区](https://digital.kyodonews.jp/static/japan-choropleth/electoral-districts.html)
+[市区町村×衆院小選挙区](https://digital.kyodonews.jp/static/japan-choropleth/municipality-district-intersections.html)
 
 ## インストール
 
@@ -96,13 +101,13 @@ TopoJSON の object 名は次の通りです。
 | `electoral-districts.topojson` | `electoralDistricts` |
 | `municipality-district-intersections.topojson` | `municipalityDistrictIntersections` |
 
-## JavaScript でコロプレス地図を作成する
+## JavaScriptでコロプレス地図を作成する
 
 付属の JavaScript をLeafletと同時に用いることで、Web向けのコロプレス地図を作成できます。
 
-### CDN で使う
+### CDN(jsDelivr)で使う
 
-都道府県別の値を塗り分ける例です。
+インストールや環境構築不要で、HTMLに<script>タグを埋め込むだけで使用可能です。以下は、都道府県別の値を塗り分ける例です。
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
